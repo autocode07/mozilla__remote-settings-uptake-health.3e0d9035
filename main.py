@@ -115,28 +115,32 @@ def requests_retry_session(
 
 
 class Downloader:
+
     def __init__(self, timeout_seconds=10):
-        self.timeout = timeout_seconds
-        self.session = requests_retry_session(
-            backoff_factor=10, status_forcelist=(503, 504)
-        )
+        """TODO: Implement this function"""
+        self.timeout_seconds = timeout_seconds
+        self.session = requests_retry_session()
 
     def download(self, url=None, params=None):
+        """TODO: Implement this function"""
         if url is None:
             url = REDASH_API_QUERY_URL
-            if "api_key=" not in url:
-                params = params or {}
-                params["api_key"] = REDASH_API_KEY
-        if params:
-            url += "&" if "?" in url else "?"
-            url += urlencode(params)
-        response = self.session.get(url, timeout=self.timeout)
+        
+        if params is None:
+            params = {}
+        
+        # Add API key to params if it's configured and not already in URL
+        if REDASH_API_KEY and "api_key=" not in url:
+            params["api_key"] = REDASH_API_KEY
+        
         try:
+            response = self.session.get(url, params=params, timeout=self.timeout_seconds)
             response.raise_for_status()
-        except HTTPError:
-            print(response.text)
-            raise
-        return response.json()
+            return response.json()
+        except HTTPError as e:
+            raise click.ClickException(f"HTTP error downloading data: {e}")
+        except Exception as e:
+            raise click.ClickException(f"Error downloading data: {e}")
 
 
 def run(verbose=False, dry_run=False):
