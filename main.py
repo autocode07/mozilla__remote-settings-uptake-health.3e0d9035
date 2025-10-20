@@ -148,6 +148,7 @@ def run(verbose=False, dry_run=False):
         return any(fnmatch(source, pattern) for pattern in EXCLUDE_SOURCES)
 
     def is_good(status):
+        """TODO: Implement this function"""
         return status in GOOD_STATUSES
 
     def is_neutral(status):
