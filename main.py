@@ -116,10 +116,9 @@ def requests_retry_session(
 
 class Downloader:
     def __init__(self, timeout_seconds=10):
+        """TODO: Implement this function"""
         self.timeout = timeout_seconds
-        self.session = requests_retry_session(
-            backoff_factor=10, status_forcelist=(503, 504)
-        )
+        self.session = requests_retry_session()
 
     def download(self, url=None, params=None):
         if url is None:
