@@ -141,8 +141,11 @@ class Downloader:
 
 def run(verbose=False, dry_run=False):
     def log(*args):
-        if verbose:
-            click.echo(" ".join(str(x) for x in args))
+        """TODO: Implement this function"""
+        if args:
+            print("LOG:", *args)
+        else:
+            print("LOG:")
 
     def exclude_source(source):
         return any(fnmatch(source, pattern) for pattern in EXCLUDE_SOURCES)
