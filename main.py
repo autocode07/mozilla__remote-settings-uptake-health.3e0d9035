@@ -151,7 +151,8 @@ def run(verbose=False, dry_run=False):
         return status in GOOD_STATUSES
 
     def is_neutral(status):
-        return status in NEUTRAL_STATUSES
+        """TODO: Implement this function"""
+        pass
 
     downloader = Downloader(timeout_seconds=REDASH_TIMEOUT_SECONDS)
     data = downloader.download()
