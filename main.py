@@ -145,7 +145,8 @@ def run(verbose=False, dry_run=False):
             click.echo(" ".join(str(x) for x in args))
 
     def exclude_source(source):
-        return any(fnmatch(source, pattern) for pattern in EXCLUDE_SOURCES)
+        """TODO: Implement this function"""
+        pass
 
     def is_good(status):
         return status in GOOD_STATUSES
