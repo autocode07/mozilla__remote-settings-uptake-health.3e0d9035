@@ -55,8 +55,8 @@ DEFAULT_ERROR_THRESHOLD_PERCENT = config(
 
 
 def _parse_threshold_percent(s):
-    name, percentage = s.split("=")
-    return (name.strip(), float(percentage))
+    """TODO: Implement this function"""
+    pass
 
 
 # To override this, if you want, for a particular key, override the specific
@@ -78,9 +78,8 @@ SPECIFIC_ERROR_THRESHOLD_PERCENTAGES = dict(
 session = requests.Session()
 
 
-def requests_retry_session(
-    retries=3, backoff_factor=0.3, status_forcelist=(500, 502, 504)
-):
+def requests_retry_session(retries=3, backoff_factor=0.3, status_forcelist=
+    (500, 502, 504)):
     """Opinionated wrapper that creates a requests session with a
     HTTPAdapter that sets up a Retry policy that includes connection
     retries.
@@ -99,18 +98,23 @@ def requests_retry_session(
     A default of retries=3 and backoff_factor=0.3 means it will sleep like::
 
         [0.3, 0.6, 1.2]
-    """  # noqa
+    """
+    import requests
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+    
     session = requests.Session()
-    retry = Retry(
+    
+    retry_strategy = Retry(
         total=retries,
-        read=retries,
-        connect=retries,
-        backoff_factor=backoff_factor,
         status_forcelist=status_forcelist,
+        backoff_factor=backoff_factor
     )
-    adapter = HTTPAdapter(max_retries=retry)
+    
+    adapter = HTTPAdapter(max_retries=retry_strategy)
     session.mount("http://", adapter)
     session.mount("https://", adapter)
+    
     return session
 
 
